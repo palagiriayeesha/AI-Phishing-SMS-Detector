@@ -523,7 +523,7 @@ Response MUST be a JSON object only. No markdown ticks, no surrounding text. Use
         'Authorization': `Bearer ${state.groqApiKey}`
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile', // or llama-3.1-8b-instant
+        model: 'openai/gpt-oss-20b', // or llama-3.1-8b-instant
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: `SMS Text: "${text}"` }

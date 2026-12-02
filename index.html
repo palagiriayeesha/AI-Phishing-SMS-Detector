@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Phishing SMS Detector - Advanced Security Analysis</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="State of the art AI-powered SMS Smishing and Phishing detector. Safeguard your digital footprint with real-time heuristic and cloud LLM analysis.">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <!-- Shield/Lock Icon SVG -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <span class="logo-text">AI PHISH DETECTOR</span>
+      </div>
+
+      <!-- Navigation tabs -->
+      <nav class="nav-links">
+        <button class="nav-btn active" data-view="detector">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/>
+          </svg>
+          Detector
+        </button>
+        <button class="nav-btn" data-view="history">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          History
+        </button>
+        <button class="nav-btn" data-view="dashboard">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          Dashboard
+        </button>
+        <button class="nav-btn" data-view="education">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+          Education
+        </button>
+        <button class="nav-btn" data-view="settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+          Settings
+        </button>
+      </nav>
+
+      <!-- Active Connection Badge -->
+      <div id="api-status-badge" class="api-badge mock">
+        Checking systems...
+      </div>
+    </header>
+
+    <!-- Main Content Panels -->
+    <main class="main-content">
+      
+      <!-- DETECTOR VIEW (Default) -->
+      <div id="detector-view" class="view-panel active">
+        <div class="dashboard-grid">
+          
+          <!-- Scan Inputs -->
+          <div class="glass-card">
+            <h3 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              SMS Analysis Console
+            </h3>
+            
+            <div class="textarea-wrapper">
+              <textarea id="sms-input" class="sms-input" placeholder="Paste or type suspicious SMS content here to run security scanner..." maxlength="1000"></textarea>
+              <div id="char-counter" class="input-counter">0 chars | 0 words</div>
+            </div>
+
+            <div class="form-controls">
+              <button id="clear-btn" class="btn btn-secondary" style="flex: 1;">
+                Clear Form
+              </button>
+              <button id="analyze-btn" class="btn btn-primary" style="flex: 2;" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                Scan Message
+              </button>
+            </div>
+
+            <!-- Pre-defined prompts examples -->
+            <div class="examples-grid">
+              <h4 class="examples-title">Quick Test Templates</h4>
+              <div id="examples-list" class="examples-list">
+                <!-- Injected dynamically via App JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Scan Outputs -->
+          <div class="glass-card" id="results-card">
+            <h3 class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+              </svg>
+              Security Assessment Report
+            </h3>
+
+            <div id="results-container">
+              <!-- Default state, scanning states and assessment details are injected here -->
+              <div class="empty-history-state" style="padding: 6rem 0;">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <p style="margin-top: 1.5rem; font-size: 1.1rem; color: #94A3B8;">Analyze an SMS message to view detection results</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- HISTORY VIEW -->
+      <div id="history-view" class="view-panel">
+        <div class="glass-card">
+          <div class="history-header">
+            <h3 class="card-title" style="margin-bottom:0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              Scanning Audits & History Logs
+            </h3>
+            <div class="history-actions">
+              <button id="export-history-btn" class="btn btn-secondary" style="padding:8px 14px; font-size:0.9rem">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Export Logs
+              </button>
+              <button id="clear-history-btn" class="btn btn-secondary" style="padding:8px 14px; font-size:0.9rem; border-color: rgba(239,68,68,0.25); color: #EF4444;">
+                Clear Logs
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty History state -->
+          <div id="history-empty-state" class="empty-history-state">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+            <p style="margin-top: 1.5rem; font-size: 1.1rem">No past scans recorded on this device</p>
+            <button onclick="switchView('detector')" class="btn btn-primary" style="margin-top: 1rem; padding: 8px 16px; font-size:0.9rem">
+              Run First Scan
+            </button>
+          </div>
+
+          <!-- History Logs Container -->
+          <div id="history-list-container" style="display:none">
+            <div class="history-table-wrapper">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Date & Time</th>
+                    <th>Message Excerpt</th>
+                    <th>Verdict</th>
+                    <th>Risk Score</th>
+                    <th style="text-align:right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body">
+                  <!-- History rows will be injected dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD VIEW (ANALYTICS) -->
+      <div id="dashboard-view" class="view-panel">
+        <div style="display:flex; flex-direction:column; gap:2rem">
+          
+          <!-- Summary Cards Grid -->
+          <div class="analytics-summary">
+            <div class="stat-box">
+              <div class="stat-value total" id="stat-total-scans">0</div>
+              <div class="stat-label">Total Messages Checked</div>
+            </div>
+            <div class="stat-box" style="border-color: rgba(239,68,68,0.15)">
+              <div class="stat-value phish" id="stat-phish-scans">0</div>
+              <div class="stat-label">Phishing Smishing</div>
+            </div>
+            <div class="stat-box" style="border-color: rgba(245,158,11,0.15)">
+              <div class="stat-value suspicious" id="stat-suspicious-scans">0</div>
+              <div class="stat-label">Suspicious Items</div>
+            </div>
+            <div class="stat-box" style="border-color: rgba(16,185,129,0.15)">
+              <div class="stat-value safe" id="stat-safe-scans">0</div>
+              <div class="stat-label">Verified Safe</div>
+            </div>
+          </div>
+
+          <!-- Detailed Visualizations -->
+          <div class="glass-card" id="analytics-chart-container">
+            <!-- Dynamic Chart layouts injected by App JS -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- EDUCATION HUB -->
+      <div id="education-view" class="view-panel">
+        <div class="glass-card" style="margin-bottom:2rem">
+          <h3 class="card-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            Understanding Smishing Threat Tactics
+          </h3>
+          <p style="color:#94A3B8; font-size:0.95rem; max-width: 800px; margin-bottom: 1.5rem;">
+            Smishing (SMS Phishing) is a malicious cyber practice that uses cell phone text messages to lure consumers into providing sensitive personal details, account credentials, or credentials bypass codes. Discover common scam types below to safeguard your digital profile.
+          </p>
+        </div>
+
+        <div id="edu-cards-container" class="edu-grid">
+          <!-- Injected dynamically via App JS -->
+        </div>
+      </div>
+
+      <!-- SETTINGS VIEW -->
+      <div id="settings-view" class="view-panel">
+        <div class="glass-card" style="max-width: 680px; margin: 0 auto;">
+          <h3 class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+            </svg>
+            System Setup & Preferences
+          </h3>
+
+          <div class="settings-group">
+            <label class="settings-label" for="setting-api-key">Groq Cloud API Key</label>
+            <input type="password" id="setting-api-key" class="settings-input" placeholder="Paste your gsk_... Groq API Key here">
+            <span class="settings-desc">Your API key is stored safely directly in your client's browser local settings and is never dispatched elsewhere. Only used for scanning tasks.</span>
+          </div>
+
+          <div class="settings-group" style="margin-top:2rem">
+            <label class="settings-toggle">
+              <input type="checkbox" id="setting-use-proxy">
+              <div class="toggle-switch"></div>
+              <div>
+                <span class="settings-label" style="display:block">Connect Via Backend Server Proxy</span>
+                <span class="settings-desc" style="display:block; margin-top:2px">Routes analysis scans through the local Express proxy backend (secures the API Key server-side). Recommended for shared setups.</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Sensitivity Level Settings -->
+          <div class="settings-group" style="margin-top:2rem">
+            <label class="settings-label" for="setting-sensitivity">Threat Sensitivity Level</label>
+            <select id="setting-sensitivity" class="settings-input" style="background:#080C14; color:#FFFFFF; border: 1px solid rgba(255, 255, 255, 0.1);">
+              <option value="low">Low (Conservative scanning)</option>
+              <option value="medium" selected>Medium (Standard scanning)</option>
+              <option value="high">High (Maximum vigilance)</option>
+            </select>
+            <span class="settings-desc">Adjust the threat score thresholds needed to trigger suspicious and phishing verdicts.</span>
+          </div>
+
+          <!-- Custom Suspicious Keywords Settings -->
+          <div class="settings-group" style="margin-top:2rem">
+            <label class="settings-label" for="setting-custom-keywords">Custom Suspicious Keywords</label>
+            <input type="text" id="setting-custom-keywords" class="settings-input" placeholder="e.g. crypto, bitcoin, eth, metamask, login-alert">
+            <span class="settings-desc">Separate keywords with commas. Messages matching these keywords will gain additional risk weight.</span>
+          </div>
+
+          <!-- Heuristic Engine Toggles -->
+          <div class="settings-group" style="margin-top:2rem">
+            <label class="settings-label">Active Heuristic Rule Engines</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px">
+              <label class="settings-toggle">
+                <input type="checkbox" id="engine-urls" checked>
+                <div class="toggle-switch"></div>
+                <span class="settings-label" style="font-size:0.9rem">URL/Link Scanner</span>
+              </label>
+              <label class="settings-toggle">
+                <input type="checkbox" id="engine-urgency" checked>
+                <div class="toggle-switch"></div>
+                <span class="settings-label" style="font-size:0.9rem">Urgency Flagging</span>
+              </label>
+              <label class="settings-toggle">
+                <input type="checkbox" id="engine-financial" checked>
+                <div class="toggle-switch"></div>
+                <span class="settings-label" style="font-size:0.9rem">Financial Institution Theme</span>
+              </label>
+              <label class="settings-toggle">
+                <input type="checkbox" id="engine-rewards" checked>
+                <div class="toggle-switch"></div>
+                <span class="settings-label" style="font-size:0.9rem">Prize & Gift Rewards</span>
+              </label>
+              <label class="settings-toggle">
+                <input type="checkbox" id="engine-shipping" checked>
+                <div class="toggle-switch"></div>
+                <span class="settings-label" style="font-size:0.9rem">Parcel Tracking Mimicry</span>
+              </label>
+              <label class="settings-toggle">
+                <input type="checkbox" id="engine-phoneNumbers" checked>
+                <div class="toggle-switch"></div>
+                <span class="settings-label" style="font-size:0.9rem">Callback Prompts</span>
+              </label>
+              <label class="settings-toggle" style="grid-column: span 2">
+                <input type="checkbox" id="engine-custom" checked>
+                <div class="toggle-switch"></div>
+                <span class="settings-label" style="font-size:0.9rem">Custom Keywords Rules</span>
+              </label>
+            </div>
+            <span class="settings-desc">Choose which heuristic algorithms are run when evaluating messages locally.</span>
+          </div>
+
+          <div style="margin-top:2.5rem; display:flex; justify-content:flex-end">
+            <button id="save-settings-btn" class="btn btn-primary" style="padding: 10px 24px;">
+              Save & Apply Settings
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="text-align:center; padding:1.5rem; font-size:0.8rem; color:#64748B; border-top: 1px solid var(--glass-border); background:rgba(8,12,20,0.5)">
+      AI Phishing SMS Detector © 2026. Made with Google Antigravity. Always verify security threats manually before interacting with unsolicited texts.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
